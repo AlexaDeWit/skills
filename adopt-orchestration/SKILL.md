@@ -34,7 +34,7 @@ home is fine when the constitution's routing table points to it.
 | Definition of done, comment budget included when counted | orchestration reference | implement-ticket, orchestrate-implementation |
 | Compaction instruction | `.agents/compact-prompt.md` or equivalent | resume-orchestration |
 | Merge posture: who merges, whether merges land ahead of the gate, whether the required up-to-date rule binds them | orchestration reference | orchestrate-implementation, resume-orchestration |
-| Host limits: which test tiers must not run in a subagent or concurrently across worktrees. Without one, `orchestrate-implementation/host-limits.md` applies | `AGENTS.md` or orchestration reference | implement-ticket, orchestrate-implementation, design-agent-workflow |
+| Host limits: which test tiers must not run in a subagent or concurrently across worktrees | `AGENTS.md` or orchestration reference | implement-ticket, orchestrate-implementation, design-agent-workflow |
 | Operator conventions a brief must transcribe: banned terms, punctuation, spelling register, the boy-scout rule | the operator's own harness-level instruction file, outside the repository | orchestrate-implementation |
 | Issue auto-close on merge: on or off | orchestration reference | resume-orchestration |
 | Decision records: where a ruling is recorded, and the label for a deferred decision | orchestration reference or `CONTRIBUTING.md` | run-decision-queue |

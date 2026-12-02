@@ -93,11 +93,12 @@ Parallelize independent work when the harness and repository permit it:
 
 Do not dispatch implementation agents. The current agent owns the code, tests, commits, and fixes.
 
-Run the ticket's focused checks while building. Before the first push, choose the verification
-mode per [`host-limits.md`](../orchestrate-implementation/host-limits.md). Other sessions can
-build on the same host, and this agent cannot see them, so check for a running heavy tier first.
-On an idle host, run the repository's required local verification. On a shared host, run the
-no-build floor, or the project's reduced suite when it defines one, and let CI run the rest.
+Run the ticket's focused checks while building. Before each heavy tier, the first push's
+verification and fix rounds included, choose the mode per
+[`host-limits.md`](../orchestrate-implementation/host-limits.md). This agent does not know about
+other sessions on the same host, so it checks for their builds each time. On an idle host, run the
+repository's required local verification. On a shared host, run the project's reduced suite when
+it defines one, or else the no-build floor, and let CI run the rest.
 
 ## 4. Open the draft pull request
 
@@ -122,8 +123,8 @@ Start these two tasks together for the same head commit:
 The reviewer must not inherit the implementation conversation or receive its reasoning. Give the
 reviewer the ticket, milestone description, relevant project rules, base commit, and head commit.
 Include each local verification command, its result, every skipped check, and the tested head
-commit. Ask the reviewer to inspect the actual diff and tests. The reviewer builds nothing: it
-takes build and test results from the local evidence you give it and from the PR's CI.
+commit. Ask the reviewer to inspect the actual diff and tests. The reviewer builds nothing, per
+[`host-limits.md`](../orchestrate-implementation/host-limits.md).
 
 If the harness cannot start an independent reviewer, leave the pull request draft and report the
 blocker. Do not replace the independent review with a self-review.
