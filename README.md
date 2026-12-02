@@ -17,7 +17,8 @@ links make it live in new Claude Code and OpenCode sessions.
 
 A skill may carry supplemental files beside its `SKILL.md` for procedure that several skills share,
 or for detail that would crowd the instruction file. Link to one by relative path, as
-`orchestrate-implementation/ci-gate.md` is linked from three skills.
+`orchestrate-implementation/ci-gate.md` and `orchestrate-implementation/host-limits.md` are each
+linked from three skills.
 
 ## Skills
 

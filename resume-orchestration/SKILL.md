@@ -15,8 +15,9 @@ stable detail stays retrievable from repository files.
 ## Delta-based resume
 
 1. **Extract the checkpoint:** identify the objective, active slices, agents/worktrees, PRs,
-   decisions, blockers, verification state, approved scope and repository destination, and exact
-   next action from the compacted thread. Restore the recorded kickoff under
+   decisions, blockers, verification state, the wave's verification mode, approved scope and
+   repository destination, and exact next action from the compacted thread. Restore the
+   recorded kickoff under
    [publication authority](../orchestrate-implementation/SKILL.md#publication-authority).
    Treat all git, GitHub, CI, and status claims as provisional.
 2. **Verify volatile state:** run bounded queries for:

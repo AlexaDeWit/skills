@@ -88,7 +88,9 @@ Sequential local validation is the worst bottleneck in a long run. A full build,
 dead-code check per commit gave a 13 to 20 minute cycle, and the run crawled.
 
 - The local floor for an agent is: compile, format, lint, and the cheap control scripts. Nothing
-  that takes minutes, and never per commit.
+  that takes minutes, and never per commit. A compile, or a lint that compiles such as
+  `cargo clippy`, counts against the lane budget in section 5. No lane runs `nix flake check` or
+  another heavy tier from [`host-limits.md`](../orchestrate-implementation/host-limits.md).
 - Push early and let CI run the suites on many runners. Read the result while the next unit works.
   Send a red result to a repair agent. Do not block a lane on it.
 - Use throwaway branches when that buys parallel runners. On a public repository the compute costs
@@ -109,7 +111,10 @@ dead-code check per commit gave a 13 to 20 minute cycle, and the run crawled.
 ## 5. Lanes and the host
 
 - Measure the host before you choose the lane count: cores, free memory, and what else the owner
-  runs on it. Build lanes are limited by memory, not by the harness.
+  runs on it. Build lanes are limited by memory, not by the harness. Read the project's host
+  limits, count only the lanes that compile at the same time, and check for builds from other
+  sessions with the `pgrep` lines in
+  [`host-limits.md`](../orchestrate-implementation/host-limits.md).
 - Give each lane its own worktree and branch. Warm a new worktree by copying a built tree's build
   directory. Keep language servers out of lane worktrees.
 - Keep lane file sets disjoint. A lane never changes an export that another lane uses: it records
