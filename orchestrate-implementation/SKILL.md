@@ -64,19 +64,21 @@ Run this for each DAG node once its dependencies merge.
    ecosystem) for work that needs judgement, design-bearing or security-sensitive work above all,
    and Sonnet in Claude Code (Terra in another ecosystem) for a straightforward slice that needs
    little judgement. Use Fable in Claude Code only when the owner asks for it.
-   Pick the verification mode for the host: an idle host runs the project's local check suite
-   before pushing, a shared host runs the project's no-build floor
-   (lint the changed files and fix what it reports, then the formatter last) and lets the PR's CI
-   verify. Container-backed tiers are the lead's alone: concurrent container suites across
-   worktrees thrash one host and orphan containers, so the lead runs them one worktree at a time
-   or leaves them to CI. Disjoint hunks across every open PR, and the later PR owns the rebase. The
+   Pick the verification mode once for the wave, per [`host-limits.md`](host-limits.md), and put
+   it in every brief. With two or more implementers at once the host is shared, so each runs the
+   no-build floor and lets the PR's CI verify. Heavy tiers (a cold build, a lint that compiles
+   such as `cargo clippy`, coverage, `nix flake check`, container suites) are the lead's alone:
+   the lead runs them one worktree at a time or leaves them to CI. Name the floor's commands in
+   the brief, and forbid the heavy tiers by name. Disjoint hunks across every open PR, and the
+   later PR owns the rebase. The
    implementer opens the draft PR at its first push, reports the PR number and head SHA at once,
    and exits. It does not idle in a watch loop.
 3. **Evaluate (mandatory).** At that first push, dispatch a fresh-context reviewer pinned to the
    head SHA and to Opus in Claude Code (Sol in another ecosystem), with no exposure to the
    implementer's reasoning. Opus takes security-sensitive and design-critical reviews too. Fresh
    context means non-inherited: the reviewer is never a fork of the lead or the implementer
-   thread. It runs beside CI and covers Stage A (requirements,
+   thread. It runs beside CI and builds nothing: it reads the diff with git and takes build and test
+   evidence from the PR's checks. It covers Stage A (requirements,
    gating-test evidence, scope) and Stage B (quality, security, and the comment count). Critical
    findings block. Verify every finding's citation against the diff before acting on it: a reviewer
    can cite a file, line, or symbol that does not exist, and a truncated or killed reviewer's

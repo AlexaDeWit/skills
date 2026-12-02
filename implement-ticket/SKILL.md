@@ -86,15 +86,18 @@ Keep unrelated changes out of the pull request.
 Parallelize independent work when the harness and repository permit it:
 
 - Run independent source searches and document reads together.
-- Run independent test groups together when they do not share unsafe state.
+- Run independent test groups together when they do not share unsafe state or a build. Two Cargo
+  or Nix commands at once either wait on one build lock or build the same tree twice.
 - Start CI and the adversarial review together after the first push.
 - Keep dependent edits and commands with shared mutable state in order.
 
 Do not dispatch implementation agents. The current agent owns the code, tests, commits, and fixes.
 
-Run the ticket's focused checks while building. Run the repository's required local verification
-before the first push. If the project defines a reduced suite for a shared host, follow it and let
-CI run the rest.
+Run the ticket's focused checks while building. Before the first push, choose the verification
+mode per [`host-limits.md`](../orchestrate-implementation/host-limits.md). Other sessions can
+build on the same host, and this agent cannot see them, so check for a running heavy tier first.
+On an idle host, run the repository's required local verification. On a shared host, run the
+no-build floor, or the project's reduced suite when it defines one, and let CI run the rest.
 
 ## 4. Open the draft pull request
 
@@ -119,7 +122,8 @@ Start these two tasks together for the same head commit:
 The reviewer must not inherit the implementation conversation or receive its reasoning. Give the
 reviewer the ticket, milestone description, relevant project rules, base commit, and head commit.
 Include each local verification command, its result, every skipped check, and the tested head
-commit. Ask the reviewer to inspect the actual diff and tests.
+commit. Ask the reviewer to inspect the actual diff and tests. The reviewer builds nothing: it
+takes build and test results from the local evidence you give it and from the PR's CI.
 
 If the harness cannot start an independent reviewer, leave the pull request draft and report the
 blocker. Do not replace the independent review with a self-review.
