@@ -83,7 +83,9 @@ Run this for each DAG node once its dependencies merge.
    can cite a file, line, or symbol that does not exist, and a truncated or killed reviewer's
    parting note is a lead, never a finding. Route the fix as a distinct commit: resume the
    implementer, apply a small reviewer-specified fix directly, or brief a fresh agent. Then
-   re-evaluate.
+   re-evaluate: resume the same reviewer, or brief a fresh one if it is gone, on the fix commits
+   and the code they affect. When a blocking finding survives two rounds, stop and put it to the
+   owner.
 4. **Gate.** Own the watch. Start it, keep it alive, and read a merge per
    [`ci-gate.md`](ci-gate.md). On a red, resume the implementer with the failing run's log. Review
    findings and CI reds land as one follow-up commit, both re-verify on the new head, and the watch

@@ -53,7 +53,8 @@ Do not disturb changes in the user's checkout. Do not open a duplicate pull requ
 Fetch the default branch before creating the feature branch. Base the feature branch on the
 current remote default branch unless the ticket names another base.
 
-Check the local worktree location with:
+When the user's own instructions or the project's documents name a worktree location, use it.
+Otherwise, check the local worktree location with:
 
 ```sh
 git check-ignore -q .agents/worktrees/.probe
@@ -65,8 +66,8 @@ If it is ignored, create the worktree at:
 <repository>/.agents/worktrees/<ticket>-<short-name>
 ```
 
-If it is not ignored, use a sibling directory outside the checkout. Follow a documented project
-location when one exists. Never create an unignored worktree inside the repository.
+If it is not ignored, use a sibling directory outside the checkout. Never create an unignored
+worktree inside the repository.
 
 Reuse an existing branch or worktree only when it clearly belongs to this ticket. Require it to
 be clean. Do not touch one that contains existing changes. Ask the user to clean it or choose how
@@ -154,7 +155,8 @@ show progress. Otherwise leave the pull request draft and report the blocker.
 Use a background or deferred wait when the harness provides one. Give the user brief updates
 during a long watch.
 
-Treat each push as a new candidate. A prior review or CI result does not apply to a new head.
+Treat each push as a new candidate. A prior CI result does not apply to a new head, and a prior
+review covers it only after the reviewer clears what changed (section 6).
 
 ## 6. Fix and repeat
 
@@ -172,8 +174,13 @@ affected local checks. Commit and push the fixes under the project's rules.
 Do not defer a substantiated finding without the user's approval. A separate-ticket suggestion
 does not block only when the reviewer confirms that the current acceptance criteria still pass.
 
-After each push, send the new head commit to the same reviewer. Ask it to review the full pull
-request again. Restart the CI watch at the same time. Repeat until both pass on the same head.
+After each push, resume the same reviewer with the new head commit. Ask it to review the fix
+commits and the code they affect, and to say whether each earlier finding is resolved. Ask for a
+full review again only when a fix changes the approach. Restart the CI watch at the same time.
+Repeat until both pass on the same head.
+
+Stop after two rounds of review fixes. If a blocking finding is still open, leave the pull request
+draft and report the finding to the user with your recommendation.
 
 Retry a documented or evidenced transient CI failure once. Do not rerun a deterministic failure
 without a change. Stop and report a blocker when the same failure recurs twice without new evidence,
