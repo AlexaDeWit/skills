@@ -85,8 +85,9 @@ Run this for each DAG node once its dependencies merge.
    implementer, apply a small reviewer-specified fix directly, or brief a fresh agent. Then
    re-evaluate: resume the same reviewer, or brief a fresh one with the open findings if it is
    gone. It reviews what changed, conflict resolutions included, and the code it affects, and says
-   whether each finding is resolved. A fix that changes the approach gets a full review. Stop after two rounds of review
-   fixes, and put every blocking finding that is still open to the owner.
+   whether each finding is resolved. A fix that changes the approach gets a full review. Stop
+   after two rounds of review fixes, and put every blocking finding that is still open to the
+   owner.
 4. **Gate.** Own the watch. Start it, keep it alive, and read a merge per
    [`ci-gate.md`](ci-gate.md). On a red, resume the implementer with the failing run's log. Review
    findings and CI reds land as one follow-up commit, both re-verify on the new head, and the watch
