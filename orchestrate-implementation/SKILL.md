@@ -52,7 +52,7 @@ Run this for each DAG node once its dependencies merge.
    of the team-lead thread: dispatch a fresh-context agent whose brief is self-contained,
    transcribing the conventions it must follow (commit and trailer format, prose register, pin and
    version policy) instead of inheriting them. The operator's harness-level conventions transcribe
-   too: a banned-term list, a punctuation rule, a spelling register. A fresh agent loads none of
+   too: banned terms, punctuation, spelling, the worktree location. A fresh agent loads none of
    them, and the project's own documents do not carry them. A fork carries the lead's framing into
    the leaf, and the brief stops being auditable on its own. Carry the owner's acceptance
    criteria into the brief verbatim, plus the project's comment budget as a numbered criterion the
@@ -83,7 +83,11 @@ Run this for each DAG node once its dependencies merge.
    can cite a file, line, or symbol that does not exist, and a truncated or killed reviewer's
    parting note is a lead, never a finding. Route the fix as a distinct commit: resume the
    implementer, apply a small reviewer-specified fix directly, or brief a fresh agent. Then
-   re-evaluate.
+   re-evaluate: resume the same reviewer, or brief a fresh one with the open findings if it is
+   gone. It reviews what changed, conflict resolutions included, and the code it affects, and says
+   whether each finding is resolved. A fix that changes the approach gets a full review. Stop
+   after two rounds of review fixes, and put every blocking finding that is still open to the
+   owner.
 4. **Gate.** Own the watch. Start it, keep it alive, and read a merge per
    [`ci-gate.md`](ci-gate.md). On a red, resume the implementer with the failing run's log. Review
    findings and CI reds land as one follow-up commit, both re-verify on the new head, and the watch

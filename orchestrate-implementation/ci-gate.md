@@ -20,8 +20,8 @@ informational contexts. It wins on any conflict.
    and its fix commit, which strands the fix on a branch with no open pull request. Git's "Create a
    pull request for ..." hint after a push is the red flag. When it has merged, branch off the
    remote default branch, cherry-pick the fix with `-x`, confirm `git diff <default> HEAD` is
-   exactly the intended change, and open a new pull request saying the content was already
-   reviewed.
+   exactly the intended change, and open a new pull request that links the merged one. The fix
+   still needs its follow-up review.
 
 ## Starting the watch
 
