@@ -53,8 +53,8 @@ Do not disturb changes in the user's checkout. Do not open a duplicate pull requ
 Fetch the default branch before creating the feature branch. Base the feature branch on the
 current remote default branch unless the ticket names another base.
 
-When the user's own instructions or the project's documents name a worktree location, use it.
-Otherwise, check the local worktree location with:
+When the user's own instructions name a worktree location, use it. When they do not, use the one
+that the project's documents name. With neither, check the default location with:
 
 ```sh
 git check-ignore -q .agents/worktrees/.probe
@@ -174,13 +174,14 @@ affected local checks. Commit and push the fixes under the project's rules.
 Do not defer a substantiated finding without the user's approval. A separate-ticket suggestion
 does not block only when the reviewer confirms that the current acceptance criteria still pass.
 
-After each push, resume the same reviewer with the new head commit. Ask it to review the fix
-commits and the code they affect, and to say whether each earlier finding is resolved. Ask for a
-full review again only when a fix changes the approach. Restart the CI watch at the same time.
-Repeat until both pass on the same head.
+After each push, resume the same reviewer with the new head commit, or brief a fresh one with the
+open findings if it is gone. Ask it to review what changed, conflict resolutions included, and the
+code it affects, and to say whether each earlier finding is resolved. Ask for a full review again
+only when a fix changes the approach. Restart the CI watch at the same time. Repeat until both
+pass on the same head.
 
-Stop after two rounds of review fixes. If a blocking finding is still open, leave the pull request
-draft and report the finding to the user with your recommendation.
+Stop after two rounds of review fixes. If a substantiated finding is still open, leave the pull
+request draft and report the finding to the user with your recommendation.
 
 Retry a documented or evidenced transient CI failure once. Do not rerun a deterministic failure
 without a change. Stop and report a blocker when the same failure recurs twice without new evidence,
