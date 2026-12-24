@@ -82,17 +82,17 @@ Recommendation: A. <reason>
 - Do not bundle other considerations before the question. Ask one thing per item.
 - You may offer minor defaults as one "accept these defaults" item, only when each default is
   truly minor. List every default in that item.
-- When the harness offers a structured question tool, it may carry the options, with the
-  recommendation first. The context still goes in the message. Use the tool only for a crisp,
-  stable fork between exclusive options. Put a nuanced or still-forming decision as prose: the
-  trade-offs, the recommendation, and an invitation to steer. A choice modal on a question still
-  being shaped pressures a premature answer.
+- Ask in prose, never with a structured question tool such as AskUserQuestion. End the message with
+  the question, and wait for a typed answer. A dialog cuts the context that the owner needs, and its
+  fixed options leave no room for a question back.
 
 ## 4. Record the ruling
 
 - Record the ruling in its durable home before you raise the next item: the item's issue or PR,
   or a new issue when it has none.
-- Record the owner's rationale in the owner's words. Quote it. Do not paraphrase it.
+- Record the owner's rationale. In a shared document or ticket, state it as facts in the document's
+  own voice, with no quotation. Turn a general reason into the specific one, for example the failure
+  modes themselves. Quotes stay in chat and in private notes.
 - Never carry a ruling in chat across items.
 - Update any plan or brief the ruling changes, and mark the item done in the task list.
 - When the owner overrules your recommendation, record the ruling as given. Do not relitigate it.
